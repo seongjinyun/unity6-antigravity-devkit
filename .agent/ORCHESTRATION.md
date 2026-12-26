@@ -13,6 +13,19 @@
 | 맵 및 공간 구성 | `level-designer` | 레이아웃, 동선, 카메라, 조명, 환경 장식 |
 | 화면 품질 검증 | `visual-qa` | 실제 Scene/Game View 기준 독립 검수 |
 
+### 공통 개발 Skills (`ai-dev-core` 동기화 8종)
+
+| Skill | 활용 영역 |
+|---|---|
+| `core-workflow` | 개발 시작·진행·종료 워크플로우, 컨텍스트 복구, 모델/서브 에이전트 판단 |
+| `token-optimization` | 대규모 탐색·문서 분석·컨텍스트 관리 시 토큰 최적화 |
+| `architecture-design` | 프로젝트 구조, 모듈 분리, 상태/데이터/API 아키텍처 설계 |
+| `api-document-analysis` | 외부 API/SDK 문서, Unity 패키지 변경 로그 및 기술 스펙 분석 |
+| `code-review` | C# 스크립트/PR/커밋 diff 리뷰, 버그·성능·회귀 위험 점검 |
+| `testing` | EditMode/PlayMode 단위·통합 테스트 설계, 정적 분석 및 회귀 검증 |
+| `security-review` | 외부 패키지/플러그인/스크립트 보안 점검 및 민감 정보 유출 방지 |
+| `deployment` | Windows/Steam 빌드, CI/CD, 릴리스 체크리스트 및 버전 태깅 |
+
 ## 2. 작업 진행 원칙
 - 문서 조사와 코드 작성은 분리한다.
 - 에셋 조사(`asset-researcher`)와 실제 적용(`unity-asset-integrator`)은 분리한다.
