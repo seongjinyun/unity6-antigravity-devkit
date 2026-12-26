@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Unity Hub / Unity CLI / Unity 6 LTS Editor 및 URP 프로젝트 구성을 점검·안내한다.
 .DESCRIPTION

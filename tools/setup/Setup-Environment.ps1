@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Unity 6 게임 개발환경 구축 메인 오케스트레이션 스크립트.
 .DESCRIPTION

@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     현재 Windows PC의 Unity 6 게임 개발환경 상태를 점검한다.
 .DESCRIPTION

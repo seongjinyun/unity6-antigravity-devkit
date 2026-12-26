@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Git 및 Git LFS 설정과 Unity용 .gitignore를 점검/구성한다.
 .DESCRIPTION

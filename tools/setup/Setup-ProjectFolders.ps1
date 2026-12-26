@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Unity 6 프로젝트 기본 폴더 구조를 멱등적으로 생성한다.
 .DESCRIPTION
