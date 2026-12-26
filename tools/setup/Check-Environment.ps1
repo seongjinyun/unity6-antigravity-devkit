@@ -7,12 +7,17 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$ConfigPath = (Join-Path $PSScriptRoot "config.json"),
-    [string]$LogDir = (Join-Path $PSScriptRoot "..\..\logs\setup"),
+    [string]$ConfigPath = "",
+    [string]$LogDir = "",
     [switch]$PassThru
 )
 
 $ErrorActionPreference = "Continue"
+
+$scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if ([string]::IsNullOrWhiteSpace($ConfigPath)) { $ConfigPath = Join-Path $scriptDir "config.json" }
+if ([string]::IsNullOrWhiteSpace($LogDir)) { $LogDir = Join-Path $scriptDir "..\..\logs\setup" }
+
 
 function Write-CheckLog {
     param([string]$Message, [string]$Level = "INFO")
@@ -56,7 +61,7 @@ if (-not (Test-Path $ConfigPath)) {
 
 $config = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $results = New-Object 'System.Collections.Generic.List[object]'
-$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+$repoRoot = (Resolve-Path (Join-Path $scriptDir "..\..")).Path
 
 Write-CheckLog "=== Unity 6 개발환경 점검 시작 (Target: Unity $($config.unity.version) LTS) ==="
 

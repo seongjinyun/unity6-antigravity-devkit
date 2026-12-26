@@ -7,12 +7,17 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$ConfigPath = (Join-Path $PSScriptRoot "config.json"),
-    [string]$LogDir = (Join-Path $PSScriptRoot "..\..\logs\setup"),
+    [string]$ConfigPath = "",
+    [string]$LogDir = "",
     [switch]$DryRun
 )
 
 $ErrorActionPreference = "Stop"
+
+$scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if ([string]::IsNullOrWhiteSpace($ConfigPath)) { $ConfigPath = Join-Path $scriptDir "config.json" }
+if ([string]::IsNullOrWhiteSpace($LogDir)) { $LogDir = Join-Path $scriptDir "..\..\logs\setup" }
+
 
 if (-not (Test-Path $LogDir)) { New-Item -ItemType Directory -Path $LogDir -Force | Out-Null }
 $logFile = Join-Path $LogDir "setup_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
@@ -29,7 +34,7 @@ try {
 
     # 1. 환경 검사
     Write-MainLog "[1/5] PC 개발환경 점검 실행"
-    $checkResults = & (Join-Path $PSScriptRoot "Check-Environment.ps1") -ConfigPath $ConfigPath -LogDir $LogDir -PassThru
+    $checkResults = & (Join-Path $scriptDir "Check-Environment.ps1") -ConfigPath $ConfigPath -LogDir $LogDir -PassThru
 
     $actionNeeded = $checkResults | Where-Object { $_.Status -in @("설치 필요", "업데이트 필요") }
     if (-not $actionNeeded -or $actionNeeded.Count -eq 0) {
@@ -54,13 +59,13 @@ try {
 
     # 3. 단계 실행 (멱등)
     Write-MainLog "[4/5] 프로젝트 폴더 구성 및 환경 설정 실행"
-    & (Join-Path $PSScriptRoot "Setup-ProjectFolders.ps1") -ConfigPath $ConfigPath -LogDir $LogDir
-    & (Join-Path $PSScriptRoot "Setup-Git.ps1") -ConfigPath $ConfigPath -LogDir $LogDir -Apply
-    & (Join-Path $PSScriptRoot "Setup-UnityProject.ps1") -ConfigPath $ConfigPath -LogDir $LogDir
+    & (Join-Path $scriptDir "Setup-ProjectFolders.ps1") -ConfigPath $ConfigPath -LogDir $LogDir
+    & (Join-Path $scriptDir "Setup-Git.ps1") -ConfigPath $ConfigPath -LogDir $LogDir -Apply
+    & (Join-Path $scriptDir "Setup-UnityProject.ps1") -ConfigPath $ConfigPath -LogDir $LogDir
 
     # 4. 검증
     Write-MainLog "[5/5] 최종 환경 검증 실행"
-    & (Join-Path $PSScriptRoot "Verify-Environment.ps1") -ConfigPath $ConfigPath -LogDir $LogDir
+    & (Join-Path $scriptDir "Verify-Environment.ps1") -ConfigPath $ConfigPath -LogDir $LogDir
 
     Write-MainLog "=== 모든 단계 완료 (로그: $logFile) ==="
 }

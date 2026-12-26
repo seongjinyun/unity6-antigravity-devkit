@@ -4,11 +4,16 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$ConfigPath = (Join-Path $PSScriptRoot "config.json"),
-    [string]$LogDir = (Join-Path $PSScriptRoot "..\..\logs\setup")
+    [string]$ConfigPath = "",
+    [string]$LogDir = ""
 )
 
 $ErrorActionPreference = "Continue"
+
+$scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if ([string]::IsNullOrWhiteSpace($ConfigPath)) { $ConfigPath = Join-Path $scriptDir "config.json" }
+if ([string]::IsNullOrWhiteSpace($LogDir)) { $LogDir = Join-Path $scriptDir "..\..\logs\setup" }
+
 
 if (-not (Test-Path $LogDir)) { New-Item -ItemType Directory -Path $LogDir -Force | Out-Null }
 $logFile = Join-Path $LogDir "verify_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
@@ -20,7 +25,7 @@ function Write-VerifyLog([string]$Message, [string]$Level = "INFO") {
 }
 
 $config = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
-$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+$repoRoot = (Resolve-Path (Join-Path $scriptDir "..\..")).Path
 $projectPath = Join-Path $repoRoot ($config.project.path -replace '^\.[\\/]', '')
 
 $checks = New-Object 'System.Collections.Generic.List[object]'
