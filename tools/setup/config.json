@@ -1,0 +1,41 @@
+{
+  "unity": {
+    "version": "6000.7",
+    "ltsAlias": "lts",
+    "renderPipeline": "URP",
+    "projectType": "3D",
+    "graphicsStyle": "LowPoly",
+    "targetPlatform": "Windows",
+    "graphicsAPI": "Direct3D11",
+    "targetFPS": 60,
+    "fallbackFPS": 30
+  },
+  "project": {
+    "name": "UnityGame",
+    "path": "./UnityGame"
+  },
+  "git": {
+    "enabled": true,
+    "useLFS": true,
+    "defaultBranch": "main"
+  },
+  "performance": {
+    "msaa": 2,
+    "textureMaxSize": 2048,
+    "shadowDistance": 40,
+    "bakedLightingPreferred": true,
+    "realtimeGI": false
+  },
+  "hardwareBaseline": {
+    "cpu": "Intel Core i5-11300H",
+    "ramGB": 16,
+    "gpu": "NVIDIA RTX 3050 Laptop GPU",
+    "minFreeDiskGB": 30
+  },
+  "tools": {
+    "gitWingetId": "Git.Git",
+    "gitLfsWingetId": "GitHub.GitLFS",
+    "dotnetSdkWingetId": "Microsoft.DotNet.SDK.8",
+    "unityHubWingetId": "Unity.UnityHub"
+  }
+}
